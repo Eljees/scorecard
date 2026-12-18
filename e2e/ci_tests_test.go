@@ -81,10 +81,12 @@ var _ = Describe("E2E TEST:"+checks.CheckCITests, func() {
 		})
 		It("Should return absence of CI tests in a repo with unsquashed merges", func() {
 			dl := scut.TestDetailLogger{}
-			repo, err := githubrepo.MakeGithubRepo("duo-labs/parliament")
+			// PR #1 contributes both a merge commit and its head. The 13 PR-linked
+			// commits at this revision must yield 12 distinct heads without CI.
+			repo, err := githubrepo.MakeGithubRepo("ossf-tests/scorecard-attestor-code-review-e2e")
 			Expect(err).Should(BeNil())
 			repoClient := githubrepo.CreateGithubRepoClient(context.Background(), logger)
-			err = repoClient.InitRepo(repo, "1ead655ec85bdbe0739e4a4125ce36eb48a329bc", 0)
+			err = repoClient.InitRepo(repo, "e9da36bef7efb5355188bcd9430f2758f7ff72e3", 0)
 			Expect(err).Should(BeNil())
 			req := checker.CheckRequest{
 				Ctx:        context.Background(),
